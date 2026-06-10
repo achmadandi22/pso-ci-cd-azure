@@ -1,56 +1,84 @@
-# Next.js 13 CRUD
+# Next.js 13 CRUD — CI/CD to Azure
 
-This repository contains a simple Next.js 13 application that demonstrates CRUD (Create, Read, Update, Delete) operations. The application allows users to perform basic CRUD actions on a dataset, providing a practical example of how to implement these operations using Next.js 13.
+A simple **Next.js 13** application that demonstrates CRUD (Create, Read, Update, Delete) operations backed by **MongoDB**. The repository also includes a **GitHub Actions** workflow that builds the app and deploys it to **Azure App Service** on every push to `main`.
 
 ## Features
 
-- Create: Add new products to the dataset through a user-friendly interface
-- View: View the existing dataset and browse through the items.
-- Update: Edit the information of any product in the dataset effortlessly.
-- Delete: Remove product from the dataset with a confirmation prompt
+- **Create** — add new products through a user-friendly form.
+- **Read** — browse the existing products in a table.
+- **Update** — edit the information of any product.
+- **Delete** — remove a product with a confirmation prompt.
 
-## Demo
+## Tech Stack
 
-A live demo of the application is available at https://shakir-nextj13-crud.netlify.app/.
+- Next.js 13 (App Router)
+- MongoDB + Mongoose
+- React Hook Form
+- Bootstrap 5
+- GitHub Actions + Azure App Service (CI/CD)
 
-## Installation
+## Getting Started
 
-- Clone the repository to your local machine.
-  Install my-project with npm
+### 1. Clone the repository
 
 ```bash
-git clone https://github.com/your-username/nextjs-13-crud-operations.git
-cd nextjs-13-crud-operations
+git clone https://github.com/achmadandi22/pso-ci-cd-azure.git
+cd pso-ci-cd-azure
 ```
 
-- Install the dependencies using npm or yarn.
+### 2. Install dependencies
 
 ```bash
 npm install
-# or
-yarn install
 ```
 
-- Start the development server.
+### 3. Configure environment variables
+
+Copy the example file and fill in your own MongoDB connection string:
+
+```bash
+cp .env.example .env
+```
+
+| Variable      | Description                                              |
+| ------------- | -------------------------------------------------------- |
+| `MONGODB_URL` | MongoDB connection string (e.g. from MongoDB Atlas).    |
+
+> **Note:** `.env` is git-ignored on purpose — never commit real credentials.
+
+### 4. Run the development server
 
 ```bash
 npm run dev
-# or
-yarn dev
 ```
 
-- Open your browser and navigate to http://localhost:3000 to access the application.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-## Technologies Used
+## Available Scripts
 
-- Next.js 13
-- MongoDB
-- Mongoose
-- React Hook Form
-- Bootstrap
+| Command         | Description                              |
+| --------------- | ---------------------------------------- |
+| `npm run dev`   | Start the development server.            |
+| `npm run build` | Create a production build.               |
+| `npm run start` | Run the production build.                |
+| `npm run lint`  | Run ESLint.                              |
 
-## Acknowledgments
+## Deployment (CI/CD)
 
-Thanks to the Next.js team for providing a powerful framework for building modern web applications.
+The workflow in [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) builds the
+app and deploys it to Azure App Service on every push to `main`. It relies on the
+following GitHub repository settings:
 
-Happy coding! 🚀:
+**Secrets**
+
+- `MONGODB_URL` — MongoDB connection string used at build time.
+- `AZURE_WEBAPP_PUBLISH_PROFILE` — publish profile downloaded from the Azure App Service.
+
+**Variables**
+
+- `NODE_VERSION` — Node.js version to build with (e.g. `20`).
+- `WEBAPP_NAME` — name of the target Azure Web App.
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).
